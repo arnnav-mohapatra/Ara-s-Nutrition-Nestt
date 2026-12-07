@@ -27,6 +27,16 @@
 .order-sheet-totals{display:flex;justify-content:flex-end;gap:24px;padding:13px 5px 2px;font-size:10px;color:#7b897f}
 .order-sheet-totals strong{font:800 16px Manrope;color:#234a35;margin-left:6px}
 @media(max-width:760px){.order-sheet-wrap{margin-right:-2px}.order-sheet{min-width:1600px}.order-sheet-totals{position:sticky;left:0}}
+
+/* Full-screen order editor only; all other modals retain their original layout. */
+.modalback.order-fullscreen{padding:0;align-items:stretch;justify-content:stretch}
+.modalback.order-fullscreen .modal{width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;padding:clamp(16px,2.2vw,32px);display:flex;flex-direction:column;overflow:hidden}
+.modalback.order-fullscreen .modal-head{flex:0 0 auto}
+.modalback.order-fullscreen #modalBody{flex:1 1 auto;min-height:0;overflow:auto;padding-bottom:12px}
+.modalback.order-fullscreen .modalfoot{flex:0 0 auto;position:sticky;bottom:0;background:#fff;padding:12px 0 2px;margin-top:8px;border-top:1px solid var(--line)}
+.modalback.order-fullscreen .line-items{margin-top:14px}
+.modalback.order-fullscreen .order-sheet-wrap{max-height:calc(100dvh - 360px);min-height:180px}
+@media(max-width:760px){.modalback.order-fullscreen .modal{padding:15px}.modalback.order-fullscreen .formgrid{grid-template-columns:1fr 1fr}.modalback.order-fullscreen .order-sheet-wrap{max-height:calc(100dvh - 390px)}}
 </style>
 </head>
 <body>
@@ -131,7 +141,7 @@ function renderInventory(){let q=$("inventorySearch").value.toLowerCase(),f=$("s
 function renderAnalytics(){let rev=orders.reduce((a,o)=>a+total(o),0),qty={};orders.forEach(o=>(o.items||[]).forEach(i=>qty[i.name]=(qty[i.name]||0)+Number(i.qty)));let ranked=Object.entries(qty).sort((a,b)=>b[1]-a[1]);let cat=CATS.map(c=>({name:c,n:orders.reduce((a,o)=>a+(o.items||[]).filter(i=>i.category===c).reduce((x,i)=>x+Number(i.qty),0),0)})).sort((a,b)=>b.n-a.n)[0];$("aGross").textContent=money(rev);$("aAvg").textContent=money(orders.length?rev/orders.length:0);$("aCategory").textContent=cat&&cat.n?cat.name:"—";$("aTop").textContent=ranked[0]?.[0]||"—";drawChart($("analyticsChart"),true);let statuses=["Placed","Pending","Delivered","Cancelled"],max=Math.max(1,...statuses.map(s=>orders.filter(o=>o.status===s).length));$("statusMix").innerHTML=statuses.map(s=>{let n=orders.filter(o=>o.status===s).length;return '<div class="catrow"><div class="caticon">'+({Placed:"↗",Pending:"◷",Delivered:"✓",Cancelled:"×"})[s]+'</div><div><div class="catname">'+s+'</div><div class="catbar"><i style="width:'+(n/max*100)+'%"></i></div></div><div class="catval">'+n+'</div></div>'}).join("");$("topProducts").innerHTML=ranked.length?'<div class="tablewrap"><table><thead><tr><th>Product</th><th>Units recorded</th></tr></thead><tbody>'+ranked.slice(0,10).map(x=>'<tr><td class="tdmain">'+safe(x[0])+'</td><td>'+x[1]+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">Product insights appear after order records are added.</div>'}
 function renderAll(){renderDashboard();renderOrders();renderCatalogue();renderCustomers();renderInventory();renderAnalytics()}
 function openModal(title,desc,body,saveText,handler){$("modalTitle").textContent=title;$("modalDesc").textContent=desc;$("modalBody").innerHTML=body;$("modalFoot").innerHTML='<button class="btn outline" id="cancelModal">Cancel</button><button class="btn" id="saveModal">'+(saveText||"Save record")+'</button>';$("modalback").classList.add("open");$("modalClose").onclick=closeModal;$("cancelModal").onclick=closeModal;$("saveModal").onclick=handler}
-function closeModal(){$("modalback").classList.remove("open")}
+function closeModal(){$("modalback").classList.remove("open","order-fullscreen")}
 $("modalback").addEventListener("click",e=>{if(e.target===$("modalback"))closeModal()});
 function orderModal(id,preProduct){
 let old=id?orders.find(o=>o.id===id):null;
@@ -155,7 +165,8 @@ if(!rows.length){toast("Add at least one product",true);return}
 if(rows.some(x=>!x.productId)){toast("Choose a valid product for every line",true);return}
 let obj={id:old?.id||"ARN-"+String(Date.now()).slice(-7),created:old?.created||Date.now(),date:$("mDate").value,status:$("mStatus").value,payment:$("mPayment").value,customerId:customerId,customerName:customer?.name||"Walk-in",reference:$("mRef").value.trim(),notes:$("mNotes").value.trim(),items:rows};
 if(old)orders=orders.map(o=>o.id===id?obj:o);else orders.push(obj);save();closeModal();renderAll();toast(old?"Order updated":"Order saved successfully")
-});
+});$("modalback").classList.add("order-fullscreen");
+
 function addRow(item){
 let p=products.find(x=>x.id===item.productId)||products[0],m=metaFor(p);
 let row=document.createElement("tr");row.className="order-line";
