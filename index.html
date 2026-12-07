@@ -14,7 +14,7 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .order-sheet-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:11px}
-.order-sheet{border-collapse:separate;border-spacing:0;min-width:1580px;width:100%;white-space:nowrap}
+.order-sheet{border-collapse:separate;border-spacing:0;min-width:1680px;width:100%;white-space:nowrap}
 .order-sheet th{background:#f7f9f5;position:sticky;top:0;z-index:1;padding:10px 7px;font-size:8px}
 .order-sheet td{padding:6px 5px;border-bottom:1px solid #edf1eb}
 .order-sheet .order-cell{width:94px;min-width:82px;padding:8px 7px;font-size:10px}
@@ -26,7 +26,7 @@
 .order-sheet .gst-rate{width:82px;min-width:76px;padding:5px;font-size:9px}
 .order-sheet-totals{display:flex;justify-content:flex-end;gap:24px;padding:13px 5px 2px;font-size:10px;color:#7b897f}
 .order-sheet-totals strong{font:800 16px Manrope;color:#234a35;margin-left:6px}
-@media(max-width:760px){.order-sheet-wrap{margin-right:-2px}.order-sheet{min-width:1500px}.order-sheet-totals{position:sticky;left:0}}
+@media(max-width:760px){.order-sheet-wrap{margin-right:-2px}.order-sheet{min-width:1600px}.order-sheet-totals{position:sticky;left:0}}
 </style>
 </head>
 <body>
@@ -141,7 +141,7 @@ const itemOptions=products.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name)
 let items=old?(old.items||[]).map(x=>({...x})):[{productId:firstId,qty:1}];
 if(!items.length)items=[{productId:firstId,qty:1}];
 let customerOpts='<option value="">Walk-in / not specified</option>'+customers.map(c=>'<option value="'+safe(c.id)+'" '+(old?.customerId===c.id?"selected":"")+'>'+safe(c.name)+'</option>').join("");
-let html='<div class="formgrid"><div class="formgroup"><label>Order date</label><input class="field" type="date" id="mDate" value="'+safe(old?.date||new Date().toISOString().slice(0,10))+'"></div><div class="formgroup"><label>Order status</label><select class="field" id="mStatus">'+["Placed","Pending","Delivered","Cancelled"].map(st=>'<option '+(old?.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></div><div class="formgroup"><label>Customer</label><select class="field" id="mCustomer">'+customerOpts+'</select></div><div class="formgroup"><label>Payment status</label><select class="field" id="mPayment">'+["Unpaid","Paid","Partially paid","Refunded"].map(st=>'<option '+((old?.payment||"Unpaid")===st?"selected":"")+'>'+st+'</option>').join("")+'</select></div><div class="formgroup full"><label>Order reference (optional)</label><input class="field" id="mRef" value="'+safe(old?.reference||"")+'" placeholder="Herbalife order number / invoice reference"></div><div class="formgroup full"><label>Notes</label><input class="field" id="mNotes" value="'+safe(old?.notes||"")+'" placeholder="Delivery, batch, payment or other notes"></div></div><div class="line-items"><div class="line-head"><span>ORDER LINE ITEMS · HERBALIFE DISCOUNT CALCULATOR</span><button class="linkbtn" id="addLine">＋ Add another product</button></div><div class="order-sheet-wrap"><table class="order-sheet"><thead><tr><th>Product Name</th><th>Volume Point</th><th>MRP</th><th>Retail Price</th><th>Earn Base</th><th>Discount on Earn Base (%)</th><th>Discounted Price</th><th>Qty</th><th>Sub-Total</th><th>GST</th><th>Total Price</th><th>Total Volume</th><th></th></tr></thead><tbody id="lineRows"></tbody></table></div><div class="order-sheet-totals"><span>Total Volume <strong id="lineVolume">0</strong></span><span>Order total <strong id="lineTotal">₹0</strong></span></div><div class="notice">Discount is calculated on Earn Base for each product separately. Discounted Price = Retail Price − (Earn Base × Discount %). GST is calculated on the line Sub-Total. GST rates from your spreadsheet are prefilled for listed products; for products not listed, enter the applicable product values and GST rate.</div></div>';
+let html='<div class="formgrid"><div class="formgroup"><label>Order date</label><input class="field" type="date" id="mDate" value="'+safe(old?.date||new Date().toISOString().slice(0,10))+'"></div><div class="formgroup"><label>Order status</label><select class="field" id="mStatus">'+["Placed","Pending","Delivered","Cancelled"].map(st=>'<option '+(old?.status===st?"selected":"")+'>'+st+'</option>').join("")+'</select></div><div class="formgroup"><label>Customer</label><select class="field" id="mCustomer">'+customerOpts+'</select></div><div class="formgroup"><label>Payment status</label><select class="field" id="mPayment">'+["Unpaid","Paid","Partially paid","Refunded"].map(st=>'<option '+((old?.payment||"Unpaid")===st?"selected":"")+'>'+st+'</option>').join("")+'</select></div><div class="formgroup full"><label>Order reference (optional)</label><input class="field" id="mRef" value="'+safe(old?.reference||"")+'" placeholder="Herbalife order number / invoice reference"></div><div class="formgroup full"><label>Notes</label><input class="field" id="mNotes" value="'+safe(old?.notes||"")+'" placeholder="Delivery, batch, payment or other notes"></div></div><div class="line-items"><div class="line-head"><span>ORDER LINE ITEMS · HERBALIFE DISCOUNT CALCULATOR</span><button class="linkbtn" id="addLine">＋ Add another product</button></div><div class="order-sheet-wrap"><table class="order-sheet"><thead><tr><th>Product Name</th><th>Volume Point</th><th>MRP</th><th>Retail Price</th><th>Earn Base</th><th>Discount %</th><th>Discount on Earn Base</th><th>Discounted Price</th><th>Qty</th><th>Sub-Total</th><th>GST</th><th>Total Price</th><th>Total Volume</th><th></th></tr></thead><tbody id="lineRows"></tbody></table></div><div class="order-sheet-totals"><span>Total Volume <strong id="lineVolume">0</strong></span><span>Order total <strong id="lineTotal">₹0</strong></span></div><div class="notice">Discount is calculated on Earn Base for each product separately. Discounted Price = Retail Price − (Earn Base × Discount %). GST is calculated on the line Sub-Total. GST rates from your spreadsheet are prefilled for listed products; for products not listed, enter the applicable product values and GST rate.</div></div>';
 openModal(old?"Edit order":"Create an order","Add products and calculate the discounted price using each product’s Earn Base.",html,"Save order",()=>{
 let customerId=$("mCustomer").value,customer=customers.find(c=>c.id===customerId);
 let rows=[...document.querySelectorAll(".order-line")].map(r=>{
@@ -167,6 +167,7 @@ row.innerHTML='<td><select class="field line-product">'+itemOptions+'</select></
 '<td>'+input("retailPrice",value("retailPrice",m[2]||item.price||0))+'</td>'+
 '<td>'+input("earnBase",value("earnBase",m[3]))+'</td>'+
 '<td>'+input("discountPercent",value("discountPercent",0),false,"0.01")+'</td>'+
+'<td>'+input("discountAmount",value("discountAmount",0),true)+'</td>'+
 '<td>'+input("discountedPrice",value("discountedPrice",0),true)+'</td>'+
 '<td>'+input("qty",value("qty",1),false,"1")+'</td>'+
 '<td>'+input("subtotal",value("subtotal",0),true)+'</td>'+
@@ -193,6 +194,7 @@ document.querySelectorAll(".order-line").forEach(r=>{
 let n=k=>Number(r.querySelector('[data-field="'+k+'"]').value)||0;
 let qty=Math.max(1,n("qty")),earn=n("earnBase"),retail=n("retailPrice"),pct=Math.min(100,Math.max(0,n("discountPercent"))),rate=n("gstRate");
 let disc=earn*pct/100,discounted=retail-disc,subtotal=qty*discounted,gst=subtotal*rate/100,totalPrice=subtotal+gst,totalVolume=qty*n("volumePoint");
+r.querySelector('[data-field="discountAmount"]').value=disc.toFixed(2);
 r.querySelector('[data-field="discountedPrice"]').value=discounted.toFixed(2);
 r.querySelector('[data-field="subtotal"]').value=subtotal.toFixed(2);
 r.querySelector('[data-field="gst"]').value=gst.toFixed(2);
