@@ -37,6 +37,70 @@
 .modalback.order-fullscreen .line-items{margin-top:14px}
 .modalback.order-fullscreen .order-sheet-wrap{max-height:calc(100dvh - 360px);min-height:180px}
 @media(max-width:760px){.modalback.order-fullscreen .modal{padding:15px}.modalback.order-fullscreen .formgrid{grid-template-columns:1fr 1fr}.modalback.order-fullscreen .order-sheet-wrap{max-height:calc(100dvh - 390px)}}
+
+/* Keep every order field visible without horizontal scrolling. */
+.modalback.order-fullscreen .order-sheet-wrap{width:100%;max-width:100%;overflow-x:hidden}
+.modalback.order-fullscreen .order-sheet{width:100%;min-width:0;table-layout:fixed;white-space:normal}
+.modalback.order-fullscreen .order-sheet th{padding:9px 3px;font-size:clamp(6px,.55vw,8px);letter-spacing:.45px;white-space:normal;overflow-wrap:anywhere}
+.modalback.order-fullscreen .order-sheet td{padding:5px 3px;min-width:0}
+.modalback.order-fullscreen .order-sheet .order-cell,
+.modalback.order-fullscreen .order-sheet td .field{width:100%;min-width:0;max-width:100%;padding:7px 4px;font-size:clamp(8px,.68vw,10px)}
+.modalback.order-fullscreen .order-sheet td:first-child .field{width:100%;min-width:0}
+.modalback.order-fullscreen .order-sheet td:nth-child(6) .field,
+.modalback.order-fullscreen .order-sheet td:nth-child(8) .field{width:100%;min-width:0}
+.modalback.order-fullscreen .order-sheet .gst-cell{min-width:0;gap:3px}
+.modalback.order-fullscreen .order-sheet .gst-rate{width:100%;min-width:0;padding:5px 2px;font-size:8px}
+.modalback.order-fullscreen .order-sheet th:nth-child(1){width:15%}
+.modalback.order-fullscreen .order-sheet th:nth-child(2){width:5%}
+.modalback.order-fullscreen .order-sheet th:nth-child(3){width:6%}
+.modalback.order-fullscreen .order-sheet th:nth-child(4){width:7%}
+.modalback.order-fullscreen .order-sheet th:nth-child(5){width:6%}
+.modalback.order-fullscreen .order-sheet th:nth-child(6){width:5%}
+.modalback.order-fullscreen .order-sheet th:nth-child(7){width:7%}
+.modalback.order-fullscreen .order-sheet th:nth-child(8){width:7%}
+.modalback.order-fullscreen .order-sheet th:nth-child(9){width:4%}
+.modalback.order-fullscreen .order-sheet th:nth-child(10){width:7%}
+.modalback.order-fullscreen .order-sheet th:nth-child(11){width:8%}
+.modalback.order-fullscreen .order-sheet th:nth-child(12){width:7%}
+.modalback.order-fullscreen .order-sheet th:nth-child(13){width:6%}
+.modalback.order-fullscreen .order-sheet th:nth-child(14){width:3%}
+.modalback.order-fullscreen .order-sheet-totals{gap:clamp(8px,2vw,24px);flex-wrap:wrap}
+@media(max-width:1100px){
+ .modalback.order-fullscreen .order-sheet-wrap{overflow:visible;max-height:none;min-height:0;border:0}
+ .modalback.order-fullscreen .order-sheet{display:block;table-layout:auto}
+ .modalback.order-fullscreen .order-sheet thead{display:none}
+ .modalback.order-fullscreen .order-sheet tbody{display:grid;gap:10px}
+ .modalback.order-fullscreen .order-sheet tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+ .modalback.order-fullscreen .order-sheet td{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0;border:0;min-width:0}
+ .modalback.order-fullscreen .order-sheet td:before{font-size:8px;font-weight:800;letter-spacing:.35px;color:#829087}
+ .modalback.order-fullscreen .order-sheet td:nth-child(1){grid-column:1/-1}
+ .modalback.order-fullscreen .order-sheet td:nth-child(1):before{content:"PRODUCT NAME"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(2):before{content:"VOLUME POINT"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(3):before{content:"MRP"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(4):before{content:"RETAIL PRICE"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(5):before{content:"EARN BASE"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(6):before{content:"DISCOUNT %"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(7):before{content:"DISCOUNT ON EARN BASE"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(8):before{content:"DISCOUNTED PRICE"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(9):before{content:"QTY"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(10):before{content:"SUB-TOTAL"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(11):before{content:"GST"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(12):before{content:"TOTAL PRICE"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(13):before{content:"TOTAL VOLUME"}
+ .modalback.order-fullscreen .order-sheet td:nth-child(14){align-items:flex-end;grid-column:1/-1}
+ .modalback.order-fullscreen .order-sheet td:nth-child(14):before{content:""}
+ .modalback.order-fullscreen .order-sheet td .field{font-size:11px;padding:9px 8px}
+ .modalback.order-fullscreen .order-sheet .gst-cell{display:grid;grid-template-columns:1fr 1fr}
+ .modalback.order-fullscreen .order-sheet .gst-rate{font-size:10px;padding:8px}
+ .modalback.order-fullscreen .order-sheet-totals{position:static;justify-content:flex-end}
+}
+@media(max-width:760px){
+ .modalback.order-fullscreen .order-sheet tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modalback.order-fullscreen .order-sheet td:nth-child(1){grid-column:1/-1}
+ .modalback.order-fullscreen .order-sheet td:nth-child(14){grid-column:1/-1}
+ .modalback.order-fullscreen .order-sheet-totals{justify-content:space-between}
+}
+
 </style>
 </head>
 <body>
